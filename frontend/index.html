@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Генерация</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="icon" type="image/png" href="image.png">
+</head>
+<body class="test-page">
+
+<div class="test-card">
+    <h1>Генерация презентации</h1>
+    <p class="test-sub">Загрузите шаблон PowerPoint и опишите тему презентации</p>
+
+    <div class="field">
+        <label for="template">Шаблон PowerPoint (.pptx)</label>
+        <input type="file" id="template" accept=".pptx">
+    </div>
+
+    <div class="field">
+        <label for="text">Промпт / текст</label>
+        <textarea id="text" rows="5" placeholder="Например: Сделай презентацию на тему ..."></textarea>
+    </div>
+
+    <button class="btn btn-primary" onclick="sendData()">Сгенерировать</button>
+
+    <div class="result-box">
+        <h3>Ответ Backend:</h3>
+        <pre id="result"></pre>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

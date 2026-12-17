@@ -1,0 +1,9 @@
+venv/
+.idea/
+.env
+node_modules/
+__pycache__/
+backend/uploads/
+frontend/uploads/
+.venv/
+.idea/
