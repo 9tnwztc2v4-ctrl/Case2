@@ -1,0 +1,144 @@
+/* Генерация — подключается после styles.css */
+
+body.test-page{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:radial-gradient(780px 780px at 50% -240px,rgba(210,71,38,.16),transparent 64%) #ededf0 no-repeat;
+}
+
+.test-card{
+  width:calc(100% - 48px);
+  max-width:720px;
+  margin:56px auto;
+  background:#fff;
+  border:1px solid #dedee4;
+  border-radius:20px;
+  padding:40px;
+  box-shadow:0 20px 44px rgba(0,0,0,.10);
+}
+
+.test-card h1{
+  font-size:clamp(26px,3.4vw,36px);
+  line-height:1.12;
+  letter-spacing:-1.1px;
+  margin-bottom:10px;
+}
+
+.test-sub{
+  font-size:15.5px;
+  color:#5a5a63;
+  margin-bottom:32px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:22px;
+}
+
+.field label{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+  color:#5a5a63;
+}
+
+.field input,
+.field textarea{
+  width:100%;
+  font:15px/1.55 inherit;
+  color:#292929;
+  background:#fafafb;
+  border:1px solid #dedee4;
+  border-radius:12px;
+  padding:14px 16px;
+  outline:none;
+  transition:.22s;
+}
+
+.field textarea{min-height:132px;resize:vertical}
+
+.field input:focus,
+.field textarea:focus{
+  border-color:#d24726;
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(210,71,38,.12);
+}
+
+.stepper input[type="number"]{
+  max-width:200px;
+  text-align:center;
+  font-weight:600;
+  appearance:textfield;
+  -moz-appearance:textfield;
+}
+
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.stepper-hint{font-size:12.5px;color:#8a8a96}
+
+.test-card .btn-primary{
+  width:100%;
+  justify-content:center;
+  padding:15px 24px;
+  border-radius:14px;
+  margin-top:4px;
+}
+
+footer{margin-top:auto}
+
+@media (max-width:640px){
+  .test-card{width:calc(100% - 32px);margin:28px auto;padding:26px 20px;border-radius:16px}
+  .stepper input[type="number"]{max-width:100%}
+}
+/* Переключатель промпта: текст / .txt файл */
+.prompt-block{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+
+.prompt-block > input[type="radio"]{
+  position:absolute;
+  width:0;
+  height:0;
+  opacity:0;
+  pointer-events:none;
+}
+
+.prompt-block > label{
+  grid-row:1;
+  padding:11px 14px;
+  text-align:center;
+  border-radius:10px;
+  background:#fafafb;
+  border:1px solid #dedee4;
+  font:600 14px/1.2 inherit;
+  color:#5a5a63;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+
+.prompt-block > label:hover{color:#292929}
+
+.prompt-block > input:checked + label{
+  background:#fff;
+  color:#d24726;
+  border-color:#d24726;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+
+.prompt-panel{
+  grid-column:1 / -1;
+  display:none;
+}
+
+#pm-text:checked ~ #pp-text,
+#pm-file:checked ~ #pp-file{
+  display:block;
+}
