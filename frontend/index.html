@@ -3,14 +3,19 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Генерация</title>
-    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
     <link rel="icon" type="image/png" href="image.png">
 </head>
 <body class="test-page">
-
+<!-- Шапка -->
+<header>
+    <div class="wrap nav"></div>
+</header>
 <div class="test-card">
-    <h1>Генерация презентации</h1>
+    <h1>Генерация <span>презентации</span></h1>
     <p class="test-sub">Загрузите шаблон PowerPoint и опишите тему презентации</p>
 
     <div class="field">
@@ -19,18 +24,51 @@
     </div>
 
     <div class="field">
-        <label for="text">Промпт / текст</label>
-        <textarea id="text" rows="5" placeholder="Например: Сделай презентацию на тему ..."></textarea>
+        <label>Промпт</label>
+        <div class="prompt-block">
+            <input type="radio" name="promptMode" id="pm-text" checked>
+            <label for="pm-text">Ввести текст</label>
+
+            <input type="radio" name="promptMode" id="pm-file">
+            <label for="pm-file">Вставить .txt файл</label>
+
+            <div class="prompt-panel" id="pp-text">
+                <textarea id="text" rows="5" placeholder="Например: Сделай презентацию на тему ..."></textarea>
+            </div>
+            <div class="prompt-panel" id="pp-file">
+                <input type="file" id="promptFile" accept=".txt">
+            </div>
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="slides">Количество слайдов</label>
+        <div class="stepper">
+            <input type="number" id="slides" name="slides" min="1" max="12" step="1" inputmode="numeric">
+        </div>
+        <span class="stepper-hint">от 1 до 12</span>
     </div>
 
     <button class="btn btn-primary" onclick="sendData()">Сгенерировать</button>
-
-    <div class="result-box">
-        <h3>Ответ Backend:</h3>
-        <pre id="result"></pre>
-    </div>
 </div>
-
+<div class="result-box">
+    <h3>Ответ Backend:</h3>
+    <pre id="result"></pre>
+</div>
+<footer>
+    <div class="wrap foot">
+        <div class="devs">
+            <h3>Разработчики</h3>
+            <ul>
+                <li>Настя</li>
+                <li>Вася</li>
+                <li>Захар</li>
+                <li>Сергей</li>
+            </ul>
+        </div>
+        <div class="logo" style="font-size:16px">VSTU</div>
+    </div>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>
