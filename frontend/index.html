@@ -10,13 +10,20 @@
     <link rel="icon" type="image/png" href="image.png">
 </head>
 <body class="test-page">
-<!-- Шапка -->
+
 <header>
     <div class="wrap nav"></div>
 </header>
+
+
 <div class="test-card">
     <h1>Генерация <span>презентации</span></h1>
     <p class="test-sub">Загрузите шаблон PowerPoint и опишите тему презентации</p>
+
+        <div class="field">
+        <label for="title">Название презентации</label>
+        <input type="text" id="title" name="title" placeholder="Например: Цифровая трансформация образования" maxlength="120">
+    </div>
 
     <div class="field">
         <label for="template">Шаблон PowerPoint (.pptx)</label>
@@ -49,12 +56,11 @@
         <span class="stepper-hint">от 1 до 12</span>
     </div>
 
-    <button class="btn btn-primary" onclick="sendData()">Сгенерировать</button>
+    <div class="cta-wrap">
+        <a href="final.html" class="btn btn-primary" onclick="event.preventDefault(); sendData();">Сгенерировать</a>
+    </div>
 </div>
-<div class="result-box">
-    <h3>Ответ Backend:</h3>
-    <pre id="result"></pre>
-</div>
+
 <footer>
     <div class="wrap foot">
         <div class="devs">
@@ -69,6 +75,7 @@
         <div class="logo" style="font-size:16px">VSTU</div>
     </div>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>
