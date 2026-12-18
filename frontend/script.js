@@ -1,51 +1,70 @@
 async function sendData() {
+    // Шаблон .pptx
+    const template = document.getElementById("template").files[0];
+    if (!template) {
+        alert("Выберите PPTX-файл!");
+        return;
+    }
 
-        // Получаем выбранный файл
-        const file = document.getElementById("template").files[0];
+    // Режим ввода промпта
+    const isFileMode = document.getElementById("pm-file").checked;
 
-        // Получаем текст
-        const text = document.getElementById("text").value;
+    let text = "";
 
-        // Проверяем заполнение полей
-        if (!file) {
-            alert("Выберите PPTX-файл!");
+    if (isFileMode) {
+        // Режим: .txt файл
+        const promptFile = document.getElementById("promptFile").files[0];
+        if (!promptFile) {
+            alert("Выберите .txt файл с промптом!");
             return;
         }
-
+        text = await promptFile.text();
+        if (!text.trim()) {
+            alert("Файл с промптом пустой!");
+            return;
+        }
+    } else {
+        // Режим: текстовое поле
+        text = document.getElementById("text").value;
         if (!text.trim()) {
             alert("Введите текст!");
             return;
         }
+    }
 
-        // Создаём объект FormData
-        const formData = new FormData();
+    // Количество слайдов
+    let slides = document.getElementById("slides").value;
+    slides = slides === "" ? 0 : slides;
+    if (slides !== 0 && (slides < 1 || slides > 12)) {
+        alert("Введите число от 1 до 12!");
+        return;
+    }
 
-        // Добавляем файл и текст
-        formData.append("template", file);
-        formData.append("text", text);
+    // Отправка
+    const formData = new FormData();
+    formData.append("template", template);
+    formData.append("text", text);
+    if (slides !== 0) formData.append("slides", slides);
 
-        try {
+    try {
+        const response = await fetch("http://localhost:8000/upload", {
+            method: "POST",
+            body: formData
+        });
+        const result = await response.json();
 
-            // Отправляем запрос на Backend
-            const response = await fetch(
-                "http://localhost:8000/upload",
-                {
-                    method: "POST",
-                    body: formData
-                }
-            );
-
-            // Получаем ответ
-            const result = await response.json();
-
-            // Выводим ответ на сайт
-            document.getElementById("result").textContent =
-                JSON.stringify(result, null, 4);
-
-        } catch (error) {
-
-            document.getElementById("result").textContent =
-                "Ошибка подключения к Backend: " + error;
-
+        const resultEl = document.getElementById("result");
+        if (resultEl) {
+            resultEl.textContent = JSON.stringify(result, null, 4);
+        } else {
+            console.log(result);
+        }
+    } catch (error) {
+        const resultEl = document.getElementById("result");
+        if (resultEl) {
+            resultEl.textContent = "Ошибка подключения к Backend: " + error;
+        } else {
+            console.error(error);
         }
     }
+}
